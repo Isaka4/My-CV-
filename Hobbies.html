@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobbies | Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #091321;
+            color: #f1f5f9;
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #101e30;
+            border-bottom: 1px solid #243b55;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #42b7ff;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #d6e3f0;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #42b7ff;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 430px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 30%, #174c73 0%, transparent 35%),
+                linear-gradient(120deg, #091321, #102b45);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .tag {
+            color: #42b7ff;
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 75px);
+            line-height: 1.15;
+            margin: 18px 0;
+        }
+
+        .hero h1 span {
+            color: #42b7ff;
+        }
+
+        .hero p {
+            color: #b7c8d9;
+            max-width: 620px;
+            font-size: 17px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #168bd0;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #42b7ff;
+            transform: translateY(-3px);
+        }
+
+        /* INTRODUCTION */
+        .intro {
+            padding: 75px 8% 30px;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #42b7ff;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .intro h2,
+        .quote-section h2 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .intro p {
+            max-width: 700px;
+            margin: auto;
+            color: #aebed0;
+        }
+
+        /* HOBBY CARDS */
+        .hobbies {
+            padding: 45px 8% 85px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #12243a;
+            border: 1px solid #263e57;
+            border-radius: 14px;
+            padding: 30px;
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #42b7ff;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.35s;
+        }
+
+        .card:hover {
+            transform: translateY(-9px);
+            border-color: #42b7ff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .icon {
+            font-size: 43px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #42b7ff;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #b7c8d9;
+            font-size: 14px;
+        }
+
+        .card-number {
+            display: block;
+            color: #59738f;
+            font-size: 12px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* PERSONAL PHILOSOPHY */
+        .quote-section {
+            padding: 75px 8%;
+            background: #10243a;
+            text-align: center;
+        }
+
+        .quote {
+            max-width: 800px;
+            margin: 25px auto;
+            color: #d0e1f2;
+            font-size: 23px;
+            font-style: italic;
+        }
+
+        .quote-author {
+            color: #42b7ff;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 30px 8%;
+            background: #07101c;
+            text-align: center;
+            color: #8fa4b9;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #42b7ff;
+            text-decoration: none;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 75px 7%;
+            }
+
+            .hobbies {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">VM.</div>
+
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="personal experience.html">Personal Experience</a></li>
+            <li><a href="hobbies.html" class="active">Hobbies</a></li>
+            <li><a href="contacts.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">Beyond the classroom</div>
+
+            <h1>
+                Interests that<br>
+                <span>Shape My World.</span>
+            </h1>
+
+            <p>
+                I believe that personal growth happens when curiosity
+                meets creativity. My interests allow me to explore ideas,
+                develop practical skills and see the world differently.
+            </p>
+
+            <a href="#my-hobbies" class="hero-btn">
+                Explore My Interests ↓
+            </a>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro" id="my-hobbies">
+        <div class="section-label">A little about me</div>
+
+        <h2>What I Love Doing</h2>
+
+        <p>
+            My interests combine technology, creativity and intellectual
+            exploration. Whether I am designing a building, writing code
+            or studying how computers work, I enjoy activities that
+            challenge my imagination and problem-solving abilities.
+        </p>
+    </section>
+
+    <!-- HOBBY CARDS -->
+    <section class="hobbies">
+
+        <div class="card">
+            <span class="card-number">01 / CREATIVITY</span>
+            <div class="icon">🏙️</div>
+            <h3>Architectural Design</h3>
+            <p>
+                I enjoy imagining and drawing houses, streets and cities.
+                Exploring building structures, perspective and spatial
+                arrangements allows me to turn ideas into visual concepts.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-number">02 / DESIGN</span>
+            <div class="icon">📐</div>
+            <h3>AutoCAD & Technical Drawing</h3>
+            <p>
+                I enjoy developing my technical drawing skills and
+                experimenting with digital design. I am particularly
+                interested in transforming creative concepts into
+                accurate technical drawings.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-number">03 / TECHNOLOGY</span>
+            <div class="icon">💻</div>
+            <h3>Programming</h3>
+            <p>
+                Writing programs challenges me to think logically,
+                break down problems and develop solutions. I enjoy
+                exploring programming languages and improving my
+                ability to build useful applications.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-number">04 / EXPLORATION</span>
+            <div class="icon">⚙️</div>
+            <h3>Computer Systems</h3>
+            <p>
+                I am fascinated by how computers operate internally.
+                Learning about processors, memory, digital logic and
+                operating systems helps me understand the technology
+                behind everyday computing.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-number">05 / PERSONAL GROWTH</span>
+            <div class="icon">📚</div>
+            <h3>Continuous Learning</h3>
+            <p>
+                I enjoy studying new concepts, reading technical
+                materials and challenging myself with exercises.
+                Every new skill is an opportunity to improve and grow.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-number">06 / PROBLEM SOLVING</span>
+            <div class="icon">🧩</div>
+            <h3>Logical Thinking</h3>
+            <p>
+                I enjoy activities that require patience, reasoning
+                and careful analysis. Solving difficult problems
+                teaches me to approach challenges from different
+                perspectives.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- PERSONAL PHILOSOPHY -->
+    <section class="quote-section">
+        <div class="section-label">My philosophy</div>
+
+        <h2>Always Exploring. Always Growing.</h2>
+
+        <p class="quote">
+            "Creativity gives ideas a direction, knowledge gives them
+            a foundation, and consistency turns them into reality."
+        </p>
+
+        <div class="quote-author">MY PERSONAL MOTTO</div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            Designed with creativity by <strong>Isaka Victor Mose</strong>
+        </p>
+
+        <p>
+            <a href="home.html">Home</a> |
+            <a href="contacts.html">Get in Touch</a>
+        </p>
+
+        <p>© 2026 My Personal Portfolio. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
